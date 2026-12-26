@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare — Hospital Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-solid fa-hospital"></i>
+          <span>MediCare</span>
+        </div>
+        <button class="close-sidebar" id="closeSidebar" aria-label="Close Sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="patients">
+          <i class="fa-solid fa-user-injured"></i>
+          <span>Patients</span>
+        </button>
+        <button class="nav-item" data-section="doctors">
+          <i class="fa-solid fa-user-doctor"></i>
+          <span>Doctors</span>
+        </button>
+        <button class="nav-item" data-section="appointments">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Appointments</span>
+        </button>
+        <button class="nav-item" data-section="billing">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <span>Billing</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-danger btn-sm w-100" id="resetDataBtn">
+          <i class="fa-solid fa-rotate-left"></i> Reset Sample Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="date-badge" id="currentDate"></span>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <!-- Dashboard Section -->
+        <section id="section-dashboard" class="section active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-user-injured"></i></div>
+              <div class="stat-info">
+                <p>Total Patients</p>
+                <h2 id="statTotalPatients">0</h2>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon teal"><i class="fa-solid fa-user-doctor"></i></div>
+              <div class="stat-info">
+                <p>Available Doctors</p>
+                <h2 id="statAvailableDoctors">0</h2>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="fa-solid fa-calendar-check"></i></div>
+              <div class="stat-info">
+                <p>Appointments</p>
+                <h2 id="statAppointments">0</h2>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fa-solid fa-coins"></i></div>
+              <div class="stat-info">
+                <p>Revenue Collected</p>
+                <h2 id="statRevenue">৳0</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Upcoming Appointments</h3>
+              <button class="btn btn-primary btn-sm" id="quickBookBtn">
+                <i class="fa-solid fa-plus"></i> Book Appointment
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date & Time</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentAppointmentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Patients Section -->
+        <section id="section-patients" class="section">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="patientSearch" placeholder="Search patient name, phone, or blood group..." />
+              </div>
+              <button class="btn btn-primary" id="openAddPatientModal">
+                <i class="fa-solid fa-user-plus"></i> Register Patient
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age / Gender</th>
+                    <th>Blood</th>
+                    <th>Phone</th>
+                    <th>Condition</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="patientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section id="section-doctors" class="section">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="doctorSearch" placeholder="Search doctor or specialization..." />
+              </div>
+              <button class="btn btn-primary" id="openAddDoctorModal">
+                <i class="fa-solid fa-plus"></i> Add Doctor
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Fee</th>
+                    <th>Schedule</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="doctorsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section id="section-appointments" class="section">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div class="filter-group">
+                <button class="btn btn-sm btn-filter active" data-apt-filter="all">All</button>
+                <button class="btn btn-sm btn-filter" data-apt-filter="Scheduled">Scheduled</button>
+                <button class="btn btn-sm btn-filter" data-apt-filter="Completed">Completed</button>
+                <button class="btn btn-sm btn-filter" data-apt-filter="Cancelled">Cancelled</button>
+              </div>
+              <button class="btn btn-primary" id="openAddAppointmentModal">
+                <i class="fa-solid fa-plus"></i> Book Appointment
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date & Time</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Billing Section -->
+        <section id="section-billing" class="section">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <h3>Invoices & Billing</h3>
+              <button class="btn btn-primary" id="openAddBillModal">
+                <i class="fa-solid fa-plus"></i> Create Invoice
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Patient</th>
+                    <th>Service</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="billingTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Patient Modal -->
+  <div class="modal-overlay" id="patientModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="patientModalTitle">Register Patient</h3>
+        <button class="modal-close" data-close="patientModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="patientForm">
+        <input type="hidden" id="patientEditId" />
+        <div class="form-group">
+          <label for="patientName">Full Name</label>
+          <input type="text" id="patientName" required placeholder="e.g., Karim Uddin" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientAge">Age</label>
+            <input type="number" id="patientAge" min="1" max="120" required value="32" />
+          </div>
+          <div class="form-group">
+            <label for="patientGender">Gender</label>
+            <select id="patientGender" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientBlood">Blood Group</label>
+            <select id="patientBlood" required>
+              <option value="O+">O+</option>
+              <option value="A+">A+</option>
+              <option value="B+">B+</option>
+              <option value="AB+">AB+</option>
+              <option value="O-">O-</option>
+              <option value="A-">A-</option>
+              <option value="B-">B-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="patientPhone">Phone</label>
+            <input type="text" id="patientPhone" required placeholder="e.g., 01711-556677" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="patientCondition">Primary Condition / Notes</label>
+          <input type="text" id="patientCondition" required placeholder="e.g., Routine checkup, Fever" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="patientModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Doctor Modal -->
+  <div class="modal-overlay" id="doctorModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Doctor</h3>
+        <button class="modal-close" data-close="doctorModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="doctorForm">
+        <div class="form-group">
+          <label for="doctorName">Doctor Name</label>
+          <input type="text" id="doctorName" required placeholder="e.g., Dr. Farhana Yasmin" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="doctorSpec">Specialization</label>
+            <input type="text" id="doctorSpec" required placeholder="e.g., Cardiology" />
+          </div>
+          <div class="form-group">
+            <label for="doctorFee">Consultation Fee (৳)</label>
+            <input type="number" id="doctorFee" min="200" required value="1200" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="doctorSchedule">Schedule</label>
+            <input type="text" id="doctorSchedule" required placeholder="e.g., Sun-Thu, 10am-4pm" />
+          </div>
+          <div class="form-group">
+            <label for="doctorStatus">Status</label>
+            <select id="doctorStatus" required>
+              <option value="Available">Available</option>
+              <option value="On Leave">On Leave</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="doctorModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Appointment Modal -->
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Book Appointment</h3>
+        <button class="modal-close" data-close="appointmentModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="appointmentForm">
+        <div class="form-group">
+          <label for="aptPatientSelect">Patient</label>
+          <select id="aptPatientSelect" required></select>
+        </div>
+        <div class="form-group">
+          <label for="aptDoctorSelect">Doctor</label>
+          <select id="aptDoctorSelect" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="aptDate">Date</label>
+            <input type="date" id="aptDate" required />
+          </div>
+          <div class="form-group">
+            <label for="aptTime">Time</label>
+            <input type="time" id="aptTime" required value="10:30" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="appointmentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Billing Modal -->
+  <div class="modal-overlay" id="billingModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create Billing Invoice</h3>
+        <button class="modal-close" data-close="billingModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="billingForm">
+        <div class="form-group">
+          <label for="billPatientSelect">Patient</label>
+          <select id="billPatientSelect" required></select>
+        </div>
+        <div class="form-group">
+          <label for="billService">Service / Procedure</label>
+          <input type="text" id="billService" required placeholder="e.g., Consultation & Lab Test" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="billAmount">Amount (৳)</label>
+            <input type="number" id="billAmount" min="100" required value="1500" />
+          </div>
+          <div class="form-group">
+            <label for="billStatus">Status</label>
+            <select id="billStatus" required>
+              <option value="Unpaid">Unpaid</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="billingModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
